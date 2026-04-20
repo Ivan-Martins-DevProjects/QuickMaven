@@ -122,7 +122,7 @@ func CreatePom(projectName, javaVersion string) error {
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.1.0</version>
                 <configuration>
-                    <mainClass>com.seuprojeto.Main</mainClass>
+                    <mainClass>com.%s.Main</mainClass>
                 </configuration>
             </plugin>
 
@@ -137,7 +137,7 @@ func CreatePom(projectName, javaVersion string) error {
     </build>
 
 </project>
-		`, projectName, projectName, projectName, checkedJavaVersion, checkedJavaVersion)
+		`, projectName, projectName, projectName, checkedJavaVersion, checkedJavaVersion, projectName)
 
 	inputContent := []byte(content)
 	path := fmt.Sprintf("%s/pom.xml", projectName)
